@@ -1,0 +1,14 @@
+{
+  "name": "ptpl-command-centre",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "connect": "node scripts/connect.mjs",
+    "usage": "node scripts/claude-usage.mjs",
+    "rotate": "node scripts/rotate.mjs",
+    "demo": "node scripts/demo.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

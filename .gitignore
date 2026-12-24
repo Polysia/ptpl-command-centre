@@ -1,0 +1,6 @@
+private/
+.passphrase*
+.demo/
+node_modules/
+.DS_Store
+.env*

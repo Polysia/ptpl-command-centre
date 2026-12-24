@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>PTPL Command Centre</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="lock" class="lock">
+  <form id="unlock">
+    <h1>PTPL Command Centre</h1>
+    <p>Everything here is encrypted. Enter the company passphrase to open it on this device.</p>
+    <input class="sr" type="text" name="username" autocomplete="username" value="PTPL Command Centre" tabindex="-1" aria-hidden="true" readonly>
+    <div id="passbox" class="field"><label for="pass">Passphrase</label>
+    <input id="pass" type="password" name="password" autocomplete="current-password" required autofocus></div>
+    <div id="codebox" class="field" hidden><p>This device is not approved yet. Enter the 6-digit code from your authenticator app to approve it.</p><label for="code">Code</label>
+    <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></div>
+    <button class="primary" type="submit">Unlock</button>
+    <p id="lockmsg" class="msg" role="alert"></p>
+  </form>
+</main>
+<div id="app" hidden>
+  <header class="side">
+    <a class="brand" href="#ceo">PTPL</a>
+    <button id="findbtn" type="button" aria-keyshortcuts="Control+K Meta+K">Search <kbd>Ctrl K</kbd></button>
+    <nav id="nav" aria-label="Pages"></nav>
+    <div class="sidefoot"><p id="sync" role="status"></p><button id="lockbtn" type="button">Lock</button></div>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
+<button id="leave" type="button" hidden>Leave meeting view</button>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This site needs JavaScript to decrypt its data.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
